@@ -1,22 +1,21 @@
 class Solution {
 public:
-bool isVowel(char ch) {
-    string vowels = "aeiou";
-    return vowels.find(ch) != string::npos;
-}
+    bool isVowel(char c) {
+        return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';
+    }
+
     int maxVowels(string s, int k) {
-        int maxv = 0, curr = 0;
-        int i = 0, j = 0;
-        
-        while(j < s.length()){
-            if(j - i >= k){
-                if(isVowel(s[i])) curr--;
-                i++;
-            }
-            if(isVowel(s[j])) curr++;
-            j++;
-            maxv = max(maxv, curr);
+        int curvowels = 0;
+        int maxvowels = 0;
+        for (int i = 0; i < k; i += 1) {
+            curvowels += isVowel(s[i]);
         }
-        return maxv;
+        maxvowels = curvowels;
+        for (int i = k; i < s.length(); i += 1) {
+            curvowels -= isVowel(s[i - k]);
+            curvowels += isVowel(s[i]);
+            maxvowels = max(curvowels, maxvowels); 
+        }
+        return maxvowels;
     }
 };
